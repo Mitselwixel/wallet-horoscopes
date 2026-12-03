@@ -32,7 +32,8 @@ def self_check(text):
 
 def main():
     word_count = self_check(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # Empty env var must fall back to the default, not raise on makedirs("").
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     data = ENTRY.encode("utf-8")
